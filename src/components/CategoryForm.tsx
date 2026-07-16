@@ -148,7 +148,7 @@ export function CategoryForm({
                 key={p}
                 onClick={() => setPriority(p)}
                 className={cn(
-                  "flex-1 rounded-xl border px-2 py-2 text-sm font-medium transition-colors",
+                  "flex-1 rounded-sm border px-2 py-2 text-sm font-medium transition-colors",
                   priority === p
                     ? "border-accent bg-accent text-accent-fg"
                     : "border-border text-muted hover:text-foreground"

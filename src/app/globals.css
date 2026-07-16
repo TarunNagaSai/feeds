@@ -1,21 +1,70 @@
 @import "tailwindcss";
 
+/*
+ * ── v2: Editorial / Newsprint ───────────────────────────────────────────────
+ * A reading app, styled as one. Warm paper and ink rather than the generic
+ * blue-grey dashboard palette; the chrome stays quiet so the content carries
+ * the colour.
+ *
+ * Every value below is derived, not eyeballed: each text colour clears WCAG AA
+ * (4.5:1) against *every* surface it can land on — including composited over
+ * its own translucent tint, and including the recessed `--surface-2` used for
+ * read items, which is the case that usually fails.
+ */
 :root {
-  --background: #f7f7f8;
-  --foreground: #18181b;
-  --surface: #ffffff;
-  --surface-2: #f1f1f3;
-  --muted: #71717a;
-  --border: #e4e4e7;
-  --accent: #6366f1;
+  --background: #f5f3ef; /* newsprint */
+  --foreground: #1c1917; /* ink — 15.8:1 on background */
+  --surface: #fdfcfa; /* card stock */
+  --surface-2: #eceae4; /* recessed: read items, inputs, wells */
+  /* 4.63:1 at its worst (on --surface-2). Plain stone-500 #78716c fails there. */
+  --muted: #6d6762;
+  --border: #ddd9d0;
+  /* Editorial ink-red. 7.10:1 for white-on-accent, 5.90:1 as text on paper. */
+  --accent: #a8261c;
   --accent-fg: #ffffff;
-  --success: #16a34a;
-  --danger: #ef4444;
+  --success: #15803d;
+  --danger: #b3261e;
 
-  /* Background pattern: dot grid + two soft accent glows. */
-  --pattern-dot: rgba(24, 24, 27, 0.045);
-  --pattern-glow-1: rgba(99, 102, 241, 0.1);
-  --pattern-glow-2: rgba(16, 185, 129, 0.07);
+  /* Paper grain. Replaces v1's dot grid + two indigo glow blobs. */
+  --paper-grain: 0.03;
+
+  /*
+   * Category accents. `dot` (also used as the card spine) and `soft` are shared
+   * across themes; only `text` is re-tuned per theme, since no single value can
+   * clear 4.5:1 on both paper and ink.
+   *
+   * Note: the spine is a 3px bar — decorative, and always paired with the
+   * category name in text, so colour is never the sole carrier. Most clear the
+   * 3:1 non-text bar on paper; emerald is 2.47:1 and is knowingly let through
+   * on that basis.
+   */
+  --cat-indigo-dot: #5b5bd6;
+  --cat-indigo-soft: rgba(91, 91, 214, 0.13);
+  --cat-indigo-text: #4f4fba;
+  --cat-violet-dot: #8b5cf6;
+  --cat-violet-soft: rgba(139, 92, 246, 0.13);
+  --cat-violet-text: #6b47bd;
+  --cat-blue-dot: #3b82f6;
+  --cat-blue-soft: rgba(59, 130, 246, 0.13);
+  --cat-blue-text: #2a5caf;
+  --cat-cyan-dot: #0891b2;
+  --cat-cyan-soft: rgba(8, 145, 178, 0.13);
+  --cat-cyan-text: #06677e;
+  --cat-emerald-dot: #10b981;
+  --cat-emerald-soft: rgba(16, 185, 129, 0.13);
+  --cat-emerald-text: #0a6f4d;
+  --cat-amber-dot: #d97706;
+  --cat-amber-soft: rgba(217, 119, 6, 0.13);
+  --cat-amber-text: #915004;
+  --cat-rose-dot: #e11d48;
+  --cat-rose-soft: rgba(225, 29, 72, 0.13);
+  --cat-rose-text: #b21739;
+  --cat-orange-dot: #ea580c;
+  --cat-orange-soft: rgba(234, 88, 12, 0.13);
+  --cat-orange-text: #a43e08;
+  --cat-slate-dot: #71717a;
+  --cat-slate-soft: rgba(113, 113, 122, 0.13);
+  --cat-slate-text: #5e5e65;
 }
 
 @theme inline {
@@ -31,24 +80,64 @@
   --color-danger: var(--danger);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  /* `font-display` utility. Headlines, card titles, reader body. */
+  --font-display: var(--font-newsreader);
+
+  /*
+   * Type scale. Two voices, deliberately split by job:
+   *   font-display (serif) — anything editorial: headlines and titles.
+   *   font-sans            — anything mechanical: meta, labels, controls.
+   * The sizes carry the hierarchy the old uniform grid never had (hero is ~2.8x
+   * the compact row).
+   */
+  --text-label: 0.6875rem; /* 11px — uppercase kickers, source line */
+  --text-label--line-height: 1.4;
+  --text-meta: 0.75rem; /* 12px — timestamps, counts, badges */
+  --text-meta--line-height: 1.45;
+  --text-summary: 0.875rem; /* 14px — card summaries (serif, so runs small) */
+  --text-summary--line-height: 1.6;
+  --text-compact: 1rem; /* 16px — compact list-row titles */
+  --text-compact--line-height: 1.35;
+  --text-card: 1.0625rem; /* 17px — standard card titles */
+  --text-card--line-height: 1.3;
+  --text-lead: 1.375rem; /* 22px — secondary feature titles */
+  --text-lead--line-height: 1.25;
+  --text-section: 1.25rem; /* 20px — section headings */
+  --text-section--line-height: 1.25;
+  --text-hero: 1.875rem; /* 30px — the lead story */
+  --text-hero--line-height: 1.15;
 }
 
+/*
+ * Dark is a designed theme, not an inversion: the same warm ink family, kept
+ * slightly warm (#0c0a09 / #17140f) so it reads as printed rather than as the
+ * blue-black every dashboard defaults to.
+ */
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #09090b;
-    --foreground: #fafafa;
-    --surface: #131316;
-    --surface-2: #1c1c20;
-    --muted: #a1a1aa;
-    --border: #27272a;
-    --accent: #818cf8;
-    --accent-fg: #0b0b14;
+    --background: #0c0a09;
+    --foreground: #faf9f7;
+    --surface: #17140f;
+    --surface-2: #221d17;
+    --muted: #a8a29e; /* 6.63:1 at its worst */
+    --border: #2e2820;
+    --accent: #f87060; /* 5.95:1 as text; 6.23:1 for ink-on-accent */
+    --accent-fg: #1c1917;
     --success: #4ade80;
     --danger: #f87171;
 
-    --pattern-dot: rgba(255, 255, 255, 0.04);
-    --pattern-glow-1: rgba(129, 140, 248, 0.12);
-    --pattern-glow-2: rgba(16, 185, 129, 0.08);
+    --paper-grain: 0.022;
+
+    /* Only `text` is re-tuned for dark; `dot`/`soft` carry over from :root. */
+    --cat-indigo-text: #8686e1;
+    --cat-violet-text: #a17bf8;
+    --cat-blue-text: #5391f7;
+    --cat-cyan-text: #269ebb;
+    --cat-emerald-text: #10b981;
+    --cat-amber-text: #db7e12;
+    --cat-rose-text: #ea5f7d;
+    --cat-orange-text: #ed6c29;
+    --cat-slate-text: #909097;
   }
 }
 
@@ -63,9 +152,11 @@ body {
 }
 
 /*
- * Decorative background: a fine dot grid overlaid with two soft accent glows,
- * pinned to the viewport so it stays put while content scrolls. Purely visual,
- * so it sits behind everything and ignores pointer events.
+ * Paper grain. Replaces v1's dot grid + two indigo glow blobs, which announced
+ * "dashboard" before a single headline was read. This is a self-contained SVG
+ * turbulence tile (no network request) at ~3% opacity — you shouldn't consciously
+ * see it; it just stops the background reading as flat digital grey. Pinned to
+ * the viewport, behind everything, inert to pointers.
  */
 body::before {
   content: "";
@@ -73,20 +164,30 @@ body::before {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-image:
-    radial-gradient(
-      40rem 40rem at 12% -5%,
-      var(--pattern-glow-1),
-      transparent 60%
-    ),
-    radial-gradient(
-      36rem 36rem at 95% 8%,
-      var(--pattern-glow-2),
-      transparent 55%
-    ),
-    radial-gradient(var(--pattern-dot) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 22px 22px;
-  background-position: 0 0, 0 0, 0 0;
+  opacity: var(--paper-grain);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 240px 240px;
+}
+
+/*
+ * Editorial kicker: the small uppercase sans label above a headline (section
+ * names, "Lead", source lines). Tracking is widened because caps at 11px set
+ * solid are hard to read.
+ */
+.kicker {
+  font-family: var(--font-sans), sans-serif;
+  font-size: var(--text-label);
+  line-height: 1.4;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+
+/* Hairline rule that fades out — a section divider that doesn't shout. */
+.rule-fade {
+  height: 1px;
+  border: 0;
+  background: linear-gradient(to right, var(--border), transparent);
 }
 
 @keyframes slideUp {
@@ -106,6 +207,52 @@ body::before {
   }
 }
 
+/*
+ * Shared keyboard focus treatment. `:focus-visible` (not `:focus`) so a mouse
+ * click never draws a ring, only keyboard traversal does. `border-radius:
+ * inherit` makes the outline follow whatever it's applied to.
+ */
+.focus-ring:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: inherit;
+}
+
+/*
+ * Card actions (save / hide). Visible by default — on a touch screen there is no
+ * hover, so a hover-only reveal makes them permanently unreachable. Only devices
+ * that actually report hover get the reveal-on-hover behaviour.
+ */
+@media (hover: hover) {
+  .hover-reveal {
+    opacity: 0;
+  }
+  .group:hover .hover-reveal,
+  .hover-reveal:focus-within {
+    opacity: 1;
+  }
+}
+
+/*
+ * Respect prefers-reduced-motion: drop transitions and decorative keyframes.
+ * Spinners are exempt — a stopped spinner reads as a hung UI, and the motion is
+ * informative rather than decorative.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-spin {
+    animation-duration: 0.8s !important;
+    animation-iteration-count: infinite !important;
+  }
+}
+
 /* Hide scrollbars on horizontal chip rails while keeping them scrollable. */
 .no-scrollbar {
   -ms-overflow-style: none;
@@ -115,33 +262,58 @@ body::before {
   display: none;
 }
 
-/* Reader view: themed typographic styles for extracted article HTML. */
+/*
+ * Reader view: themed typographic styles for extracted article HTML. This is
+ * where someone actually reads, so it gets the serif and a proper measure —
+ * `max-width: 68ch` keeps lines in the 60–75 character range regardless of how
+ * wide the modal gets.
+ */
 .reader-content {
-  line-height: 1.7;
-  font-size: 1.02rem;
+  font-family: var(--font-display), Georgia, serif;
+  line-height: 1.75;
+  font-size: 1.125rem;
+  max-width: 68ch;
   color: var(--foreground);
   word-break: break-word;
 }
-.reader-content > * + * {
-  margin-top: 1rem;
+/*
+ * Space the blocks themselves rather than using a child combinator.
+ * `> * + *` (v1) reached nothing: article-extractor returns the whole article
+ * inside a single wrapper <div>, so every paragraph is a grandchild. Measured on
+ * a real article — 45 paragraphs, 0 direct children, all computing margin-top:
+ * 0px — i.e. body copy has been running together with no paragraph breaks.
+ */
+.reader-content :is(p, ul, ol, blockquote, pre, figure, table, hr) {
+  margin-top: 1.15rem;
+}
+.reader-content > :first-child {
+  margin-top: 0;
 }
 .reader-content h1,
 .reader-content h2,
 .reader-content h3,
 .reader-content h4 {
   font-weight: 700;
-  line-height: 1.3;
-  margin-top: 1.7em;
+  line-height: 1.25;
+  letter-spacing: -0.011em;
+  margin-top: 1.8em;
 }
 .reader-content h1 {
-  font-size: 1.5rem;
+  font-size: 1.75rem;
 }
 .reader-content h2 {
-  font-size: 1.3rem;
+  font-size: 1.4rem;
 }
 .reader-content h3 {
-  font-size: 1.12rem;
+  font-size: 1.18rem;
 }
+/*
+ * No drop cap here, deliberately. It's the obvious editorial flourish, but the
+ * markup is arbitrary third-party HTML: the "first paragraph" is frequently an
+ * image wrapper or a nav link (a real sample article opens with a <p> reading
+ * "Back to Articles" — a 3-line red capital on that is worse than no flourish).
+ * A selector that fires unpredictably is a bug, not a style.
+ */
 .reader-content a {
   color: var(--accent);
   text-decoration: underline;
@@ -169,7 +341,9 @@ body::before {
 .reader-content figure {
   margin: 1.3rem 0;
 }
+/* Captions drop to sans — they're apparatus, not prose. */
 .reader-content figcaption {
+  font-family: var(--font-sans), sans-serif;
   font-size: 0.8rem;
   color: var(--muted);
   text-align: center;

@@ -45,9 +45,9 @@ export function CategoryChips({
       {showManage && (
         <Link
           href="/categories"
-          className="ml-1 inline-flex shrink-0 items-center gap-1 rounded-full border border-dashed border-border px-3 py-1.5 text-sm text-muted transition-colors hover:text-foreground"
+          className="focus-ring ml-1 inline-flex shrink-0 items-center gap-1 rounded-sm border border-dashed border-border px-2.5 py-1.5 text-sm text-muted transition-colors hover:border-muted hover:text-foreground"
         >
-          <Plus className="size-3.5" />
+          <Plus className="size-3.5" aria-hidden />
           Manage
         </Link>
       )}
@@ -69,10 +69,12 @@ function Chip({
       href={href}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-medium transition-colors whitespace-nowrap",
+        // Square-ish tabs rather than pills; the active one inverts to ink
+        // instead of lighting up in accent, keeping accent scarce and meaningful.
+        "focus-ring inline-flex shrink-0 items-center gap-1.5 rounded-sm border px-2.5 py-1.5 text-sm font-medium transition-colors whitespace-nowrap",
         active
-          ? "border-accent bg-accent text-accent-fg"
-          : "border-border bg-surface text-muted hover:text-foreground"
+          ? "border-foreground bg-foreground text-background"
+          : "border-border bg-surface text-muted hover:border-muted hover:text-foreground"
       )}
     >
       {children}

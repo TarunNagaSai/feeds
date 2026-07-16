@@ -9,16 +9,17 @@ type Size = "sm" | "md" | "lg" | "icon";
 const VARIANTS: Record<Variant, string> = {
   primary: "bg-accent text-accent-fg hover:opacity-90 active:opacity-80",
   secondary:
-    "bg-surface-2 text-foreground border border-border hover:bg-border/40",
+    "bg-surface text-foreground border border-border hover:border-muted hover:bg-surface-2",
   ghost: "text-foreground hover:bg-surface-2",
   danger: "bg-danger text-white hover:opacity-90 active:opacity-80",
 };
 
+/* Near-square corners throughout — the editorial counterpart to v1's rounded-xl. */
 const SIZES: Record<Size, string> = {
-  sm: "h-8 px-3 text-sm rounded-lg",
-  md: "h-10 px-4 text-sm rounded-xl",
-  lg: "h-12 px-5 text-base rounded-xl",
-  icon: "size-9 rounded-lg",
+  sm: "h-8 px-3 text-sm rounded-sm",
+  md: "h-10 px-4 text-sm rounded-sm",
+  lg: "h-12 px-5 text-base rounded-sm",
+  icon: "size-9 rounded-sm",
 };
 
 export interface ButtonProps

@@ -72,12 +72,12 @@ function SourceRow({
       <div className={cn("min-w-0 flex-1", !enabled && "opacity-50")}>
         <div className="flex items-center gap-2">
           <h4 className="truncate text-sm font-medium">{source.name}</h4>
-          <span className="shrink-0 rounded bg-surface-2 px-1.5 py-0.5 text-[10px] font-medium text-muted">
+          <span className="shrink-0 rounded-sm bg-surface-2 px-1.5 py-0.5 text-label font-medium text-muted">
             {TYPE_LABEL[source.type]}
           </span>
         </div>
         <p className="truncate text-xs text-muted">{value}</p>
-        <div className="mt-0.5 text-[11px]">
+        <div className="mt-0.5 text-label">
           {source.lastError ? (
             <span
               className="inline-flex items-center gap-1 text-danger"
@@ -162,7 +162,7 @@ export default function SourcesPage() {
   const heading = (
     <div className="mb-5 flex items-center justify-between gap-3">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Sources</h1>
+        <h1 className="font-display text-hero font-bold tracking-[-0.03em]">Sources</h1>
         <p className="text-sm text-muted">
           Where the crawler pulls content from.
         </p>
@@ -228,7 +228,7 @@ export default function SourcesPage() {
                       className="size-2.5 rounded-full"
                       style={{ background: col.dot }}
                     />
-                    <h2 className="text-sm font-semibold">
+                    <h2 className="font-display text-compact font-semibold tracking-[-0.01em]">
                       {category?.name ?? "Other"}
                     </h2>
                     <span className="text-xs text-muted">{list.length}</span>
@@ -243,7 +243,7 @@ export default function SourcesPage() {
                     </button>
                   )}
                 </div>
-                <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface">
+                <ul className="divide-y divide-border overflow-hidden rounded-sm border border-border bg-surface">
                   {list.map((s) => (
                     <SourceRow
                       key={s.id}

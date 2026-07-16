@@ -10,7 +10,6 @@ import {
   RefreshCw,
   Rss,
   Settings,
-  Sparkles,
   type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/cn";
@@ -45,13 +44,16 @@ function NavLink({ item, pathname }: { item: NavItem; pathname: string }) {
       href={item.href}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors whitespace-nowrap",
+        // Active state is an underline rule, not a filled pill — the newspaper
+        // way of marking a section, and it keeps the chrome flat.
+        "focus-ring relative inline-flex items-center gap-1.5 rounded-sm px-2.5 py-1.5 text-sm transition-colors whitespace-nowrap",
+        "after:absolute after:inset-x-2.5 after:-bottom-px after:h-[2px] after:transition-colors",
         active
-          ? "bg-surface-2 text-foreground"
-          : "text-muted hover:text-foreground"
+          ? "font-semibold text-foreground after:bg-accent"
+          : "font-medium text-muted after:bg-transparent hover:text-foreground"
       )}
     >
-      <Icon className="size-4" strokeWidth={active ? 2.4 : 1.8} />
+      <Icon className="size-4" strokeWidth={active ? 2.4 : 1.8} aria-hidden />
       {item.label}
     </Link>
   );
@@ -64,16 +66,20 @@ export function Header() {
   const live = isFirebaseConfigured && Boolean(user);
 
   return (
-    <header className="sticky top-0 z-30 border-b border-border bg-background/85 backdrop-blur-md">
+    <header className="sticky top-0 z-30 border-b-2 border-foreground/10 bg-background/90 backdrop-blur-md">
       <div className="mx-auto flex w-full max-w-5xl items-center gap-3 px-4 py-3 sm:px-6">
+        {/* Masthead. A wordmark set in the display serif, with a red rule under
+            "Feed" standing in for the old Sparkles-in-a-rounded-square logo. */}
         <Link
           href="/"
-          className="flex shrink-0 items-center gap-2 font-bold tracking-tight"
+          className="focus-ring flex shrink-0 items-baseline gap-1.5 rounded-sm"
         >
-          <span className="flex size-7 items-center justify-center rounded-lg bg-accent text-accent-fg">
-            <Sparkles className="size-4" />
+          <span className="font-display text-lg font-bold tracking-[-0.03em]">
+            Growth
           </span>
-          <span>Growth Feed</span>
+          <span className="font-display border-b-2 border-accent text-lg font-bold italic tracking-[-0.03em]">
+            Feed
+          </span>
         </Link>
 
         <nav className="ml-2 hidden flex-1 items-center gap-0.5 lg:flex">
@@ -107,14 +113,14 @@ export function Header() {
               <button
                 onClick={() => signOut()}
                 title={user?.email ?? "Sign out"}
-                className="flex size-9 items-center justify-center rounded-lg text-muted hover:bg-surface-2 hover:text-foreground"
+                className="focus-ring flex size-9 items-center justify-center rounded-sm text-muted hover:bg-surface-2 hover:text-foreground"
                 aria-label="Sign out"
               >
-                <LogOut className="size-4" />
+                <LogOut className="size-4" aria-hidden />
               </button>
             </>
           ) : (
-            <span className="rounded-full border border-border px-2.5 py-1 text-[11px] font-medium text-muted">
+            <span className="kicker rounded-sm border border-border px-2 py-1 text-muted">
               Preview
             </span>
           )}

@@ -166,24 +166,25 @@ function ItemModal({
         role="dialog"
         aria-modal="true"
         aria-label={item.title}
-        className="relative z-10 flex max-h-screen w-full max-w-3xl flex-col border-border bg-surface shadow-2xl sm:max-h-[92vh] sm:rounded-2xl sm:border"
+        className="relative z-10 flex max-h-screen w-full max-w-3xl flex-col border-border bg-surface shadow-2xl sm:max-h-[92vh] sm:rounded-sm sm:border"
       >
         {/* Header */}
-        <div className="flex items-center gap-2 border-b border-border px-4 py-3">
+        <div className="flex items-center gap-2.5 border-b border-border px-4 py-3">
           <span
-            className="size-2.5 shrink-0 rounded-full"
+            className="h-3.5 w-[3px] shrink-0 rounded-full"
             style={{ background: color.dot }}
+            aria-hidden
           />
-          <span className="min-w-0 flex-1 truncate text-sm font-medium text-muted">
+          <span className="kicker min-w-0 flex-1 truncate text-muted">
             {category?.name ? `${category.name} · ` : ""}
             {isVideo ? item.channelTitle || item.source : hostOf(item.url)}
           </span>
           <button
             onClick={onClose}
             aria-label="Close"
-            className="-mr-1 flex size-8 items-center justify-center rounded-lg text-muted hover:bg-surface-2 hover:text-foreground"
+            className="focus-ring -mr-1 flex size-8 items-center justify-center rounded-sm text-muted hover:bg-surface-2 hover:text-foreground"
           >
-            <X className="size-5" />
+            <X className="size-5" aria-hidden />
           </button>
         </div>
 
@@ -223,7 +224,7 @@ function VideoBody({
   return (
     <div className="space-y-4">
       {videoId ? (
-        <div className="aspect-video w-full overflow-hidden rounded-xl bg-black">
+        <div className="aspect-video w-full overflow-hidden rounded-sm bg-black">
           <iframe
             src={youtubeEmbedUrl(videoId)}
             title={item.title}
@@ -234,12 +235,14 @@ function VideoBody({
           />
         </div>
       ) : (
-        <div className="flex aspect-video w-full items-center justify-center rounded-xl bg-surface-2 text-sm text-muted">
+        <div className="flex aspect-video w-full items-center justify-center rounded-sm bg-surface-2 text-sm text-muted">
           Inline playback isn&apos;t available for this video.
         </div>
       )}
 
-      <h1 className="text-xl font-bold leading-snug">{item.title}</h1>
+      <h1 className="font-display text-lead font-bold leading-snug tracking-[-0.02em]">
+        {item.title}
+      </h1>
 
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
         <span>{item.channelTitle || item.source}</span>
@@ -268,7 +271,7 @@ function VideoBody({
       {noteEditor}
 
       {item.summary && (
-        <p className="whitespace-pre-line border-t border-border pt-4 text-sm leading-relaxed text-muted">
+        <p className="font-display whitespace-pre-line border-t border-border pt-4 text-summary leading-relaxed text-muted">
           {item.summary}
         </p>
       )}
@@ -325,10 +328,13 @@ function ReaderBody({
 
   return (
     <article className="space-y-4">
-      <h1 className="text-2xl font-bold leading-tight">{title}</h1>
+      {/* The article's own masthead: headline, then a sans byline rule. */}
+      <h1 className="font-display text-hero font-bold leading-tight tracking-[-0.025em] text-balance">
+        {title}
+      </h1>
 
-      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
-        {author && <span>{author}</span>}
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-meta text-muted">
+        {author && <span className="font-medium text-foreground">{author}</span>}
         {author && <span aria-hidden>·</span>}
         <span>{item.source || hostOf(item.url)}</span>
         {item.publishedAt ? (
@@ -365,7 +371,9 @@ function ReaderBody({
               </span>
             </div>
             {item.summary && (
-              <p className="text-sm leading-relaxed text-muted">{item.summary}</p>
+              <p className="font-display text-summary leading-relaxed text-muted">
+                {item.summary}
+              </p>
             )}
           </div>
         )}
@@ -396,10 +404,10 @@ function NoteEditor({ item }: { item: FeedItem }) {
   }
 
   return (
-    <div className="space-y-2 rounded-xl border border-border bg-surface-2/50 p-3">
+    <div className="space-y-2 rounded-sm border border-border bg-surface-2/50 p-3">
       <div className="flex items-center justify-between">
-        <span className="flex items-center gap-1.5 text-sm font-medium text-foreground">
-          <StickyNote className="size-4 text-muted" />
+        <span className="kicker flex items-center gap-1.5 text-foreground">
+          <StickyNote className="size-3.5 text-muted" aria-hidden />
           Your notes
         </span>
         {!dirty && savedText.trim() && (

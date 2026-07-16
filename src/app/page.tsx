@@ -7,10 +7,12 @@ import { byId } from "@/lib/category";
 import { inCategory, mixByKind, notHidden, rankAll } from "@/lib/feed";
 import { CategoryChips } from "@/components/CategoryChips";
 import { CategorySection } from "@/components/CategorySection";
+import { FeedCard } from "@/components/FeedCard";
 import { FeedGrid } from "@/components/FeedGrid";
 import { PreviewBanner } from "@/components/PreviewBanner";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { EmptyState } from "@/components/ui/EmptyState";
-import { LoadingScreen } from "@/components/ui/Spinner";
+import { TopPicksSkeleton } from "@/components/ui/Skeleton";
 
 const TOP_PICKS_COUNT = 9;
 const PER_CATEGORY_COUNT = 3;
@@ -25,10 +27,31 @@ export default function HomePage() {
     [visible, catsById]
   );
 
-  if (loading) return <LoadingScreen />;
+  // The feed is ranked, so it's set like a front page: the top pick runs as the
+  // lead, the next two as features, the rest as a dense list. Nine identical
+  // cards would throw away the ranking the crawler just computed.
+  const [lead, ...rest] = topPicks;
+  const features = rest.slice(0, 2);
+  const remainder = rest.slice(2);
+
+  // Skeletons rather than a centred spinner: the feed's shape is known ahead of
+  // time, so we can hold the layout instead of flashing an empty page.
+  if (loading) {
+    return (
+      <div>
+        <SectionHeading title="Top Picks" kicker="Ranked across every category" />
+        <TopPicksSkeleton />
+      </div>
+    );
+  }
 
   return (
     <div>
+      {/* The feed's headings start at the "Top Picks" h2, which left the page
+          with no h1 at all. Promoting Top Picks isn't the fix — at h1 size it
+          would out-shout the lead headline, which should be the largest thing
+          here. A screen-reader-only h1 restores the hierarchy instead. */}
+      <h1 className="sr-only">Growth Feed</h1>
       {preview && <PreviewBanner />}
       <CategoryChips categories={categories} active="top" />
 
@@ -44,21 +67,39 @@ export default function HomePage() {
         />
       ) : (
         <>
-          <section className="mb-9">
-            <div className="mb-3 flex items-center gap-2">
-              <span className="flex size-7 items-center justify-center rounded-lg bg-accent/15 text-accent">
-                <Sparkles className="size-4" />
-              </span>
-              <h2 className="text-lg font-bold tracking-tight">Top Picks</h2>
-              <span className="text-sm text-muted">
-                ranked across every category
-              </span>
-            </div>
-            <FeedGrid
-              items={topPicks}
-              categoriesById={catsById}
-              preview={preview}
+          <section className="mb-12">
+            <SectionHeading
+              title="Top Picks"
+              kicker="Ranked across every category"
             />
+            {lead && (
+              <FeedCard
+                item={lead}
+                category={catsById.get(lead.categoryId)}
+                preview={preview}
+                variant="hero"
+              />
+            )}
+            {features.length > 0 && (
+              <div className="mt-4">
+                <FeedGrid
+                  items={features}
+                  categoriesById={catsById}
+                  preview={preview}
+                  columns={2}
+                />
+              </div>
+            )}
+            {remainder.length > 0 && (
+              <div className="mt-8">
+                <FeedGrid
+                  items={remainder}
+                  categoriesById={catsById}
+                  preview={preview}
+                  variant="compact"
+                />
+              </div>
+            )}
           </section>
 
           {categories.map((cat) => {

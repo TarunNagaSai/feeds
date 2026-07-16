@@ -4,7 +4,7 @@ import { forwardRef } from "react";
 import { cn } from "@/lib/cn";
 
 const baseField =
-  "w-full rounded-xl border border-border bg-surface-2 px-3.5 text-foreground placeholder:text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-50";
+  "w-full rounded-sm border border-border bg-surface-2 px-3 text-foreground placeholder:text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:border-accent disabled:opacity-50";
 
 export const Input = forwardRef<
   HTMLInputElement,

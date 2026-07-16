@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Spinner } from "@/components/ui/Spinner";
 import { useAuth } from "@/hooks/useAuth";
@@ -46,13 +45,15 @@ export function LoginScreen() {
 
   return (
     <div className="flex flex-1 flex-col items-center justify-center px-8 text-center">
-      <div className="flex size-16 items-center justify-center rounded-2xl bg-accent text-accent-fg">
-        <Sparkles className="size-8" />
-      </div>
-      <h1 className="mt-6 text-2xl font-bold tracking-tight">Growth Feed</h1>
-      <p className="mt-2 max-w-xs text-sm text-muted">
-        Your personal feed of blogs and videos, matched to your interests and
-        ranked for growth. Sign in to continue.
+      {/* Masthead, set like a title page rather than an app icon. */}
+      <p className="kicker text-muted">A personal reading desk</p>
+      <h1 className="font-display mt-3 text-4xl font-bold tracking-[-0.03em]">
+        Growth <span className="italic">Feed</span>
+      </h1>
+      <span className="mt-4 block h-[2px] w-12 bg-accent" aria-hidden />
+      <p className="font-display mt-5 max-w-sm text-[0.95rem] leading-relaxed text-muted">
+        Blogs, videos and repos, matched to your interests and ranked for growth.
+        Sign in to continue.
       </p>
 
       <Button

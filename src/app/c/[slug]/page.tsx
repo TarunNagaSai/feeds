@@ -12,6 +12,7 @@ import { FeedGrid } from "@/components/FeedGrid";
 import { PreviewBanner } from "@/components/PreviewBanner";
 import { CategoryIcon } from "@/components/ui/CategoryIcon";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { LoadingScreen } from "@/components/ui/Spinner";
 
 export default function CategoryPage() {
@@ -49,28 +50,27 @@ export default function CategoryPage() {
         />
       ) : (
         <>
-          <header className="mb-5 flex items-start gap-3">
-            <span
-              className="flex size-11 shrink-0 items-center justify-center rounded-xl"
-              style={{ background: color.soft, color: color.text }}
-            >
-              <CategoryIcon name={category.icon} className="size-6" />
-            </span>
-            <div className="min-w-0">
-              <h1 className="text-2xl font-bold tracking-tight">
-                {category.name}
-              </h1>
-              {category.description && (
-                <p className="mt-0.5 text-sm text-muted">
-                  {category.description}
-                </p>
-              )}
-              <p className="mt-1 text-xs text-muted">
-                {list.length} item{list.length === 1 ? "" : "s"} ·{" "}
-                {PRIORITY_LABELS[category.priority] ?? "Important"}
-              </p>
-            </div>
-          </header>
+          <SectionHeading
+            as="h1"
+            title={category.name}
+            spine={color.dot}
+            kicker={`${list.length} item${list.length === 1 ? "" : "s"} · ${
+              PRIORITY_LABELS[category.priority] ?? "Important"
+            }`}
+            action={
+              <span
+                className="hidden size-10 shrink-0 items-center justify-center rounded-sm sm:flex"
+                style={{ background: color.soft, color: color.text }}
+              >
+                <CategoryIcon name={category.icon} className="size-5" />
+              </span>
+            }
+          />
+          {category.description && (
+            <p className="font-display -mt-1 mb-5 max-w-2xl text-summary text-muted">
+              {category.description}
+            </p>
+          )}
 
           {list.length ? (
             <FeedGrid

@@ -41,6 +41,9 @@ serviceAccountKey.json
 # generated demo feed (offline preview)
 /public/sample-data.json
 
+# local claude skills (vendored tooling, not app code)
+/.claude
+
 # vercel
 .vercel
 

@@ -9,6 +9,7 @@ import { FeedGrid } from "@/components/FeedGrid";
 import { PreviewBanner } from "@/components/PreviewBanner";
 import { SavedLinkForm } from "@/components/SavedLinkForm";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { LoadingScreen } from "@/components/ui/Spinner";
 
 export default function SavedPage() {
@@ -29,15 +30,11 @@ export default function SavedPage() {
       {preview && <PreviewBanner />}
       <CategoryChips categories={categories} active="saved" />
 
-      <div className="mb-4 flex items-center gap-2">
-        <span className="flex size-7 items-center justify-center rounded-lg bg-accent/15 text-accent">
-          <Bookmark className="size-4" />
-        </span>
-        <h1 className="text-lg font-bold tracking-tight">Saved</h1>
-        <span className="text-sm text-muted">
-          {saved.length} item{saved.length === 1 ? "" : "s"}
-        </span>
-      </div>
+      <SectionHeading
+        as="h1"
+        title="Saved"
+        kicker={`${saved.length} item${saved.length === 1 ? "" : "s"} · kept for later`}
+      />
 
       {!preview && <SavedLinkForm />}
 

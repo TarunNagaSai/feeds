@@ -6,10 +6,12 @@ import { AlertTriangle } from "lucide-react";
  */
 export function ConfigNotice() {
   return (
-    <div className="mx-auto my-6 flex max-w-xl gap-3 rounded-2xl border border-border bg-surface p-4 text-sm">
-      <AlertTriangle className="size-5 shrink-0 text-danger" />
+    <div className="mx-auto my-6 flex max-w-xl gap-3 rounded-sm border border-border border-l-2 border-l-danger bg-surface p-4 text-sm">
+      <AlertTriangle className="size-5 shrink-0 text-danger" aria-hidden />
       <div className="space-y-1">
-        <p className="font-semibold text-foreground">Firebase not configured</p>
+        <p className="font-display text-lead font-semibold tracking-[-0.02em] text-foreground">
+          Firebase not configured
+        </p>
         <p className="text-muted">
           You&apos;re viewing sample data. To manage categories and sources, create
           a Firebase project, enable Realtime Database + Google sign-in, then copy

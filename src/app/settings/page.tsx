@@ -35,7 +35,7 @@ function Section({
     <Card className="p-4">
       <div className="mb-3 flex items-center gap-2">
         <Icon className="size-4 text-muted" />
-        <h2 className="text-sm font-semibold">{title}</h2>
+        <h2 className="kicker text-foreground">{title}</h2>
       </div>
       {children}
     </Card>
@@ -44,7 +44,7 @@ function Section({
 
 function Stat({ label, value }: { label: string; value: string | number }) {
   return (
-    <div className="rounded-xl bg-surface-2 px-3 py-2.5">
+    <div className="rounded-sm bg-surface-2 px-3 py-2.5">
       <div className="text-lg font-bold tabular-nums">{value}</div>
       <div className="text-xs text-muted">{label}</div>
     </div>
@@ -75,7 +75,7 @@ export default function SettingsPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Settings</h1>
+        <h1 className="font-display text-hero font-bold tracking-[-0.03em]">Settings</h1>
         <p className="text-sm text-muted">Account, crawling, and automation.</p>
       </div>
 
@@ -166,7 +166,7 @@ export default function SettingsPage() {
               Schedule a recurring crawl by hitting the protected endpoint with
               your <code className="font-mono text-foreground">CRON_SECRET</code>:
             </p>
-            <pre className="mt-2 overflow-x-auto rounded-xl bg-surface-2 p-3 text-xs leading-relaxed">
+            <pre className="mt-2 overflow-x-auto rounded-sm bg-surface-2 p-3 text-xs leading-relaxed">
               <code className="font-mono">
                 {`curl -X POST \\
   -H "Authorization: Bearer $CRON_SECRET" \\

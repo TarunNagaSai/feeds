@@ -122,17 +122,25 @@ export type CategoryColor =
   | "orange"
   | "slate";
 
-/** Tailwind-ish hex pairs for each color token (used inline for chips/dots). */
+/**
+ * Per-category accent tokens, used inline for chips/dots/badges.
+ *
+ * These resolve to CSS variables rather than literal hex so the palette can
+ * differ per theme: the previous single `text` hex was tuned for dark mode and
+ * measured 1.7–3.0:1 against a light card, well under the 4.5:1 minimum. The
+ * light/dark values now live in `globals.css` (`--cat-*`), which is also the
+ * only place that knows about themes.
+ */
 export const CATEGORY_COLORS: Record<CategoryColor, { dot: string; soft: string; text: string }> = {
-  indigo: { dot: "#6366f1", soft: "rgba(99,102,241,0.14)", text: "#818cf8" },
-  violet: { dot: "#8b5cf6", soft: "rgba(139,92,246,0.14)", text: "#a78bfa" },
-  blue: { dot: "#3b82f6", soft: "rgba(59,130,246,0.14)", text: "#60a5fa" },
-  cyan: { dot: "#06b6d4", soft: "rgba(6,182,212,0.14)", text: "#22d3ee" },
-  emerald: { dot: "#10b981", soft: "rgba(16,185,129,0.14)", text: "#34d399" },
-  amber: { dot: "#f59e0b", soft: "rgba(245,158,11,0.14)", text: "#fbbf24" },
-  rose: { dot: "#f43f5e", soft: "rgba(244,63,94,0.14)", text: "#fb7185" },
-  orange: { dot: "#f97316", soft: "rgba(249,115,22,0.14)", text: "#fb923c" },
-  slate: { dot: "#64748b", soft: "rgba(100,116,139,0.14)", text: "#94a3b8" },
+  indigo: { dot: "var(--cat-indigo-dot)", soft: "var(--cat-indigo-soft)", text: "var(--cat-indigo-text)" },
+  violet: { dot: "var(--cat-violet-dot)", soft: "var(--cat-violet-soft)", text: "var(--cat-violet-text)" },
+  blue: { dot: "var(--cat-blue-dot)", soft: "var(--cat-blue-soft)", text: "var(--cat-blue-text)" },
+  cyan: { dot: "var(--cat-cyan-dot)", soft: "var(--cat-cyan-soft)", text: "var(--cat-cyan-text)" },
+  emerald: { dot: "var(--cat-emerald-dot)", soft: "var(--cat-emerald-soft)", text: "var(--cat-emerald-text)" },
+  amber: { dot: "var(--cat-amber-dot)", soft: "var(--cat-amber-soft)", text: "var(--cat-amber-text)" },
+  rose: { dot: "var(--cat-rose-dot)", soft: "var(--cat-rose-soft)", text: "var(--cat-rose-text)" },
+  orange: { dot: "var(--cat-orange-dot)", soft: "var(--cat-orange-soft)", text: "var(--cat-orange-text)" },
+  slate: { dot: "var(--cat-slate-dot)", soft: "var(--cat-slate-soft)", text: "var(--cat-slate-text)" },
 };
 
 export const CATEGORY_COLOR_OPTIONS = Object.keys(CATEGORY_COLORS) as CategoryColor[];

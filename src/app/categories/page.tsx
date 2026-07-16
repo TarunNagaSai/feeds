@@ -40,7 +40,7 @@ export default function CategoriesPage() {
   const heading = (
     <div className="mb-5 flex items-center justify-between gap-3">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Categories</h1>
+        <h1 className="font-display text-hero font-bold tracking-[-0.03em]">Categories</h1>
         <p className="text-sm text-muted">
           The topics your feed is organized around.
         </p>
@@ -96,18 +96,18 @@ export default function CategoriesPage() {
             return (
               <li
                 key={c.id}
-                className="flex items-center gap-3 rounded-2xl border border-border bg-surface p-3.5"
+                className="flex items-center gap-3 rounded-sm border border-border bg-surface p-3.5"
               >
                 <span
-                  className="flex size-10 shrink-0 items-center justify-center rounded-xl"
+                  className="flex size-10 shrink-0 items-center justify-center rounded-sm"
                   style={{ background: col.soft, color: col.text }}
                 >
                   <CategoryIcon name={c.icon} className="size-5" />
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
-                    <h3 className="truncate font-semibold">{c.name}</h3>
-                    <span className="shrink-0 rounded-full bg-surface-2 px-1.5 py-0.5 text-[10px] font-medium text-muted">
+                    <h3 className="font-display truncate text-compact font-semibold tracking-[-0.01em]">{c.name}</h3>
+                    <span className="shrink-0 rounded-sm bg-surface-2 px-1.5 py-0.5 text-label font-medium text-muted">
                       {PRIORITY_LABELS[c.priority] ?? "Important"}
                     </span>
                   </div>

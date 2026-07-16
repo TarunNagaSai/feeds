@@ -42,8 +42,19 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <ItemViewerProvider>
       <div className="flex w-full flex-1 flex-col">
+        {/* Lets keyboard users jump the nav rail (up to ~10 links) straight to
+            the feed. Off-screen until focused. */}
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-accent-fg"
+        >
+          Skip to content
+        </a>
         <Header />
-        <main className="mx-auto w-full max-w-5xl flex-1 px-4 pb-24 pt-5 sm:px-6">
+        <main
+          id="main"
+          className="mx-auto w-full max-w-5xl flex-1 px-4 pb-24 pt-5 sm:px-6"
+        >
           {children}
         </main>
       </div>
