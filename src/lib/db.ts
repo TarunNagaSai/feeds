@@ -29,6 +29,17 @@ function clean<T extends Record<string, unknown>>(obj: T): T {
 
 const TS = serverTimestamp() as unknown as number;
 
+/**
+ * Feed URLs are typed/pasted by hand and often arrive without a scheme
+ * ("news.mit.edu/feed.xml"), which `fetch` rejects outright at crawl time.
+ * Default to https so a bare host still resolves.
+ */
+function normalizeSourceUrl(url?: string): string | undefined {
+  const trimmed = url?.trim();
+  if (!trimmed) return undefined;
+  return /^[a-z][a-z0-9+.-]*:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+}
+
 // ---------------------------------------------------------------------------
 // Categories
 // ---------------------------------------------------------------------------
@@ -142,7 +153,7 @@ export async function createSource(data: SourceInput): Promise<ID> {
     type: data.type,
     name: data.name.trim(),
     categoryId: data.categoryId,
-    url: data.url?.trim() || undefined,
+    url: normalizeSourceUrl(data.url),
     channelId: data.channelId?.trim() || undefined,
     query: data.query?.trim() || undefined,
     enabled: true,
@@ -162,7 +173,7 @@ export async function updateSource(
   if (patch.type !== undefined) next.type = patch.type;
   if (patch.name !== undefined) next.name = patch.name.trim();
   if (patch.categoryId !== undefined) next.categoryId = patch.categoryId;
-  if (patch.url !== undefined) next.url = patch.url.trim() || null;
+  if (patch.url !== undefined) next.url = normalizeSourceUrl(patch.url) ?? null;
   if (patch.channelId !== undefined) next.channelId = patch.channelId.trim() || null;
   if (patch.query !== undefined) next.query = patch.query.trim() || null;
   if (patch.enabled !== undefined) next.enabled = patch.enabled;
